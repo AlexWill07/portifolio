@@ -1,0 +1,181 @@
+// ==========================
+//  MENU MOBILE
+// ==========================
+
+const header = document.getElementById("header");
+const nav = document.getElementById("nav");
+const menuBtn = document.getElementById("menu-mobile");
+
+function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    menuBtn.innerHTML = open
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    document.body.classList.toggle("menu-open", open);
+}
+
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+
+nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenu(false));
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+});
+
+// ==========================
+//  HEADER, LINK ATIVO E VOLTAR AO TOPO
+// ==========================
+
+const backToTop = document.getElementById("back-to-top");
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = nav.querySelectorAll('a[href^="#"]');
+
+function onScroll() {
+    const y = window.scrollY;
+
+    header.classList.toggle("scrolled", y > 40);
+    backToTop.classList.toggle("show", y > 600);
+
+    let current = "inicio";
+    sections.forEach((section) => {
+        if (y >= section.offsetTop - 160) current = section.id;
+    });
+
+    navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+    });
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+// ==========================
+//  ANIMAÇÃO AO ROLAR
+// ==========================
+
+const revealItems = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+    revealItems.forEach((item) => observer.observe(item));
+} else {
+    revealItems.forEach((item) => item.classList.add("visible"));
+}
+
+// ==========================
+//  ANO ATUAL NO RODAPÉ
+// ==========================
+
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+// ==========================
+//  INCLINAÇÃO 3D (TILT) NOS CARDS E IMAGENS
+// ==========================
+
+const canTilt =
+    matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (canTilt) {
+    document.querySelectorAll("[data-tilt]").forEach((el) => {
+        const max = parseFloat(el.dataset.tilt) || 8;
+
+        el.addEventListener("pointermove", (e) => {
+            // espera a animação de entrada terminar
+            if (el.classList.contains("reveal") && !el.classList.contains("visible")) return;
+
+            const r = el.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+
+            el.classList.add("tilting");
+            el.style.setProperty("--mx", `${x * 100}%`);
+            el.style.setProperty("--my", `${y * 100}%`);
+            el.style.setProperty("--px", (x - 0.5).toFixed(3));
+            el.style.setProperty("--py", (y - 0.5).toFixed(3));
+            el.style.transform =
+                `perspective(1000px) rotateX(${(0.5 - y) * max}deg) rotateY(${(x - 0.5) * max}deg) translateY(-6px)`;
+        });
+
+        el.addEventListener("pointerleave", () => {
+            el.classList.remove("tilting");
+            el.style.transform = "";
+            el.style.setProperty("--px", 0);
+            el.style.setProperty("--py", 0);
+        });
+    });
+}
+
+// ==========================
+//  PROFUNDIDADE NO TOPO: camadas do texto se movem com o mouse
+// ==========================
+
+const heroSection = document.querySelector(".hero");
+
+if (canTilt && heroSection) {
+    heroSection.addEventListener("pointermove", (e) => {
+        heroSection.style.setProperty("--hx", (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        heroSection.style.setProperty("--hy", (e.clientY / window.innerHeight - 0.5).toFixed(3));
+    });
+
+    heroSection.addEventListener("pointerleave", () => {
+        heroSection.style.setProperty("--hx", 0);
+        heroSection.style.setProperty("--hy", 0);
+    });
+}
+
+// ==========================
+//  CUBO 3D: arrastar para girar
+// ==========================
+
+const cube = document.querySelector(".cube");
+
+if (cube) {
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let rotX = -20;
+    let rotY = 0;
+
+    cube.parentElement.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+
+        // continua do ângulo atual da animação
+        const m = new DOMMatrix(getComputedStyle(cube).transform);
+        rotY = (Math.atan2(-m.m31, m.m11) * 180) / Math.PI;
+        rotX = -20;
+
+        cube.classList.add("manual");
+        cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        cube.parentElement.setPointerCapture(e.pointerId);
+    });
+
+    cube.parentElement.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.6;
+        rotX -= (e.clientY - lastY) * 0.6;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    });
+
+    const stop = () => (dragging = false);
+    cube.parentElement.addEventListener("pointerup", stop);
+    cube.parentElement.addEventListener("pointercancel", stop);
+}
