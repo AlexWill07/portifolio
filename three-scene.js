@@ -258,6 +258,54 @@ function animateCode(t, dt) {
 // ---------- Layout responsivo ----------
 // Mantém cada objeto dentro da tela, nas laterais, longe do texto
 
+// ---------- Âncora do objeto principal ----------
+// Calcula onde fica o espaço .hero-image na tela (com a página no topo) e converte
+// para coordenadas 3D. Assim o objeto fica exatamente no lugar da antiga imagem,
+// no computador e no celular, e acompanha a rolagem junto com a página.
+
+const heroAnchor = { x: 0, y: 0, wpp: 0.01 };
+
+function pageTop(el) {
+    let top = 0;
+    while (el) {
+        top += el.offsetTop;
+        el = el.offsetParent;
+    }
+    return top;
+}
+
+function anchorHero() {
+    const stageEl = document.querySelector(".hero-image");
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const dist = camera.position.z - hero.position.z;
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist;
+    const halfWz = halfH * camera.aspect;
+    heroAnchor.wpp = (2 * halfH) / h; // unidades 3D por pixel
+
+    if (!stageEl || !stageEl.offsetHeight) {
+        heroAnchor.x = w > 992 ? halfWz * 0.45 : 0;
+        heroAnchor.y = 0;
+        hero.userData.baseScale = w > 992 ? 1.12 : 0.6;
+        return;
+    }
+
+    const cx = stageEl.getBoundingClientRect().left + stageEl.offsetWidth / 2;
+    const cy = pageTop(stageEl) + stageEl.offsetHeight / 2;
+
+    heroAnchor.x = (cx / w - 0.5) * 2 * halfWz;
+    heroAnchor.y = (0.5 - cy / h) * 2 * halfH;
+
+    if (w > 992) {
+        hero.userData.baseScale = 1.12;
+    } else {
+        // cabe no espaço reservado (raio externo dos anéis ≈ 3.2)
+        const fit = (Math.min(stageEl.offsetWidth, stageEl.offsetHeight) / 2) * heroAnchor.wpp;
+        hero.userData.baseScale = Math.min(1, (fit / 3.2) * 1.05);
+    }
+    hero.scale.setScalar(hero.userData.baseScale);
+}
+
 function layout() {
     const w = window.innerWidth;
     const h = window.innerHeight;
@@ -271,10 +319,7 @@ function layout() {
     floating.forEach((obj) => {
         const side = Math.sign(obj.userData.baseX) || 1;
         if (obj === hero) {
-            obj.userData.x = narrow ? 0 : halfW * 0.45;
-            obj.userData.yOffset = narrow ? -2.6 : 0;
-            obj.userData.baseScale = narrow ? 0.6 : 1.12;
-            obj.scale.setScalar(obj.userData.baseScale);
+            anchorHero();
         } else {
             obj.userData.x = side * Math.min(Math.abs(obj.userData.baseX), halfW * (narrow ? 0.95 : 0.8));
             obj.userData.yOffset = 0;
@@ -360,7 +405,6 @@ let heroHover = 0;
 
 if (stage) {
     stage.addEventListener("pointerdown", (e) => {
-        if (window.innerWidth <= 992) return;
         drag.active = true;
         drag.lastX = e.clientX;
         drag.lastY = e.clientY;
@@ -444,6 +488,14 @@ function tick() {
         obj.position.y = d.baseY + d.yOffset + Math.sin(t * 0.8 + d.phase) * d.float * motion;
     });
 
+    // Objeto principal acompanha o espaço da página enquanto ela rola
+    hero.position.x = heroAnchor.x;
+    hero.position.y =
+        -scrollCurrent * DEPTH +
+        heroAnchor.y +
+        window.scrollY * heroAnchor.wpp +
+        Math.sin(t * 0.8 + hero.userData.phase) * hero.userData.float * motion;
+
     // Inércia do arraste
     if (!drag.active) {
         drag.vx *= 0.95;
@@ -484,3 +536,18 @@ function tick() {
 
 tick();
 document.documentElement.classList.add("has-3d");
+
+// A classe has-3d troca a imagem do topo pelo espaço do objeto 3D:
+// remede tudo depois dessa troca, das fontes e do carregamento completo.
+requestAnimationFrame(() => {
+    layout();
+    readScroll();
+});
+document.fonts?.ready.then(() => {
+    layout();
+    readScroll();
+});
+window.addEventListener("load", () => {
+    layout();
+    readScroll();
+});
