@@ -4,14 +4,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alexandre | Desenvolvedor Web</title>
+    <title>Alexandre Willians | Desenvolvedor Full Stack</title>
     <meta name="description"
-        content="Alexandre Willians — Desenvolvedor Full Stack. Criação de landing pages e sites institucionais modernos, rápidos e responsivos.">
+        content="Alexandre Willians, desenvolvedor Full Stack. Crio landing pages, sites institucionais e sistemas web modernos, rápidos e responsivos. Peça seu orçamento.">
+    <meta name="author" content="Alexandre Willians">
     <meta name="theme-color" content="#0B0B0F">
+
+    <!-- Compartilhamento (WhatsApp, LinkedIn, redes sociais) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Alexandre Willians | Desenvolvedor Full Stack">
+    <meta property="og:description"
+        content="Landing pages, sites institucionais e sistemas web modernos, rápidos e responsivos.">
+    <meta property="og:image" content="img/barbearia.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='38' fill='%23fff'%3EA%3Ctspan fill='%238B5CF6'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Alexandre Willians da Silva",
+            "jobTitle": "Desenvolvedor Full Stack",
+            "knowsAbout": ["HTML", "CSS", "JavaScript", "C#", "ASP.NET MVC", "SQL Server", "Git"],
+            "sameAs": [
+                "https://github.com/alexwill07",
+                "https://www.linkedin.com/in/alexandre-willians-da-silva"
+            ]
+        }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
@@ -22,22 +49,25 @@
 
 <body>
 
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
     <canvas id="bg3d" aria-hidden="true"></canvas>
 
     <header id="header">
 
         <a href="#inicio" class="logo">Alexandre<span>.</span></a>
 
-        <nav id="nav">
+        <nav id="nav" aria-label="Menu principal">
             <a href="#inicio">Início</a>
             <a href="#sobremim">Sobre</a>
+            <a href="#servicos">Serviços</a>
             <a href="#projetos">Projetos</a>
             <a href="#contato">Contato</a>
-            <a href="https://wa.me/5511953630216" target="_blank" rel="noopener noreferrer"
+            <a href="https://wa.me/5511953630216?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"
                 class="btn nav-btn-mobile">Orçamento</a>
         </nav>
 
-        <a href="https://wa.me/5511953630216" target="_blank" rel="noopener noreferrer"
+        <a href="https://wa.me/5511953630216?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"
             class="btn header-btn">Orçamento</a>
 
         <button class="menu-mobile" id="menu-mobile" aria-label="Abrir menu" aria-expanded="false"
@@ -47,7 +77,7 @@
 
     </header>
 
-    <main>
+    <main id="conteudo">
 
         <!-- ==========================
             INÍCIO
@@ -57,7 +87,7 @@
 
             <div class="hero-text reveal">
 
-                <p class="mini-title">Desenvolvedor Web</p>
+                <p class="mini-title"><span class="status-dot"></span><span>Alexandre Willians · <span class="role-long">Desenvolvedor </span>Full Stack</span></p>
 
                 <h1>
                     Transformando ideias em
@@ -66,14 +96,14 @@
                 </h1>
 
                 <p>
-                    Desenvolvo landing pages e sites institucionais modernos,
-                    rápidos e responsivos para empresas que desejam fortalecer sua
-                    presença digital.
+                    Crio landing pages, sites institucionais e sistemas web modernos,
+                    rápidos e responsivos para empresas que querem fortalecer a
+                    presença digital e conquistar mais clientes.
                 </p>
 
                 <div class="buttons">
                     <a href="#projetos" class="btn">Ver Projetos</a>
-                    <a href="https://wa.me/5511953630216" target="_blank" rel="noopener noreferrer"
+                    <a href="https://wa.me/5511953630216?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"
                         class="btn-outline">
                         <i class="fa-brands fa-whatsapp"></i>
                         Falar no WhatsApp
@@ -83,7 +113,7 @@
             </div>
 
             <div class="hero-image reveal">
-                <img src="img/computador.png" alt="Computador com código em tela">
+                <img src="img/computador.webp" width="900" height="1175" alt="Computador com código em tela" fetchpriority="high">
                 <span class="drag-hint" aria-hidden="true">
                     <i class="fa-solid fa-hand-pointer"></i> Arraste para girar
                 </span>
@@ -107,7 +137,7 @@
                 <div class="about-image reveal" data-tilt="12">
                     <div class="photo-wrap">
 
-                        <img src="img/perfil.png" alt="Foto de Alexandre" loading="lazy">
+                        <img src="img/perfil.webp" width="840" height="1120" alt="Foto de Alexandre" loading="lazy">
 
                         <!-- Cubo 3D de tecnologias -->
                         <div class="cube-scene" aria-hidden="true">
@@ -192,6 +222,73 @@
         </section>
 
         <!-- ==========================
+            SERVIÇOS
+        ========================== -->
+
+        <section class="services" id="servicos">
+
+            <div class="section-title reveal">
+
+                <span>Serviços</span>
+
+                <h2>Como posso ajudar</h2>
+
+                <p>
+                    Do primeiro rascunho à publicação, cuido de cada etapa para entregar um site
+                    bonito, rápido e pronto para trazer resultados.
+                </p>
+
+            </div>
+
+            <div class="services-container">
+
+                <article class="service-card reveal glare" data-tilt="10">
+                    <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h3>Landing Pages</h3>
+                    <p>
+                        Páginas focadas em conversão para divulgar um serviço, produto ou evento e
+                        transformar visitantes em clientes.
+                    </p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Design exclusivo</li>
+                        <li><i class="fa-solid fa-check"></i> Integração com WhatsApp</li>
+                        <li><i class="fa-solid fa-check"></i> Otimizada para o Google</li>
+                    </ul>
+                </article>
+
+                <article class="service-card featured reveal glare" data-tilt="10">
+                    <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+                    <h3>Sites Institucionais</h3>
+                    <p>
+                        A presença digital completa da sua empresa: serviços, sobre, galeria e contato em um
+                        site profissional.
+                    </p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Várias seções ou páginas</li>
+                        <li><i class="fa-solid fa-check"></i> 100% responsivo</li>
+                        <li><i class="fa-solid fa-check"></i> Carregamento rápido</li>
+                    </ul>
+                </article>
+
+                <article class="service-card reveal glare" data-tilt="10">
+                    <div class="service-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Sistemas Web</h3>
+                    <p>
+                        Aplicações sob medida com C#, ASP.NET MVC e SQL Server para organizar processos e
+                        dados do seu negócio.
+                    </p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Regras de negócio</li>
+                        <li><i class="fa-solid fa-check"></i> Banco de dados</li>
+                        <li><i class="fa-solid fa-check"></i> Integrações</li>
+                    </ul>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================
             PROJETOS
         ========================== -->
 
@@ -217,7 +314,7 @@
                 <article class="project-card reveal glare" data-tilt="6">
 
                     <div class="project-image">
-                        <img src="img/barbearia.png" alt="Projeto Barbearia Premium" loading="lazy">
+                        <img src="img/barbearia.webp" width="1280" height="853" alt="Projeto Barbearia Premium" loading="lazy">
                     </div>
 
                     <div class="project-info">
@@ -227,9 +324,9 @@
                         <h3>Barbearia Premium</h3>
 
                         <p>
-                            Landing page desenvolvida para uma barbearia premium, priorizando identidade visual,
-                            performance, SEO e uma experiência totalmente responsiva para aumentar a conversão de
-                            novos clientes.
+                            Uma barbearia premium precisava transmitir exclusividade já no primeiro clique.
+                            Identidade visual marcante, carregamento rápido, SEO e layout responsivo pensados para
+                            converter visitantes em agendamentos.
                         </p>
 
                         <div class="project-tech">
@@ -254,7 +351,7 @@
                 <article class="project-card reverse reveal glare" data-tilt="6">
 
                     <div class="project-image">
-                        <img src="img/salaoDeBeleza.png" alt="Projeto Studio Essence" loading="lazy">
+                        <img src="img/salaoDeBeleza.webp" width="1280" height="853" alt="Projeto Studio Essence" loading="lazy">
                     </div>
 
                     <div class="project-info">
@@ -264,10 +361,9 @@
                         <h3>Studio Essence</h3>
 
                         <p>
-                            Landing page desenvolvida para um estúdio de beleza, com foco em uma identidade visual
-                            sofisticada, experiência do usuário e alta conversão. Design responsivo, navegação
-                            intuitiva e uma apresentação elegante dos serviços para fortalecer a presença digital da
-                            marca.
+                            Visual sofisticado para um estúdio de beleza, com apresentação elegante dos serviços,
+                            navegação intuitiva e foco em conversão, fortalecendo a presença digital da marca em
+                            qualquer tela.
                         </p>
 
                         <div class="project-tech">
@@ -292,7 +388,7 @@
                 <article class="project-card reveal glare" data-tilt="6">
 
                     <div class="project-image">
-                        <img src="img/padaria.png" alt="Projeto Padaria Pão de Cada Dia" loading="lazy">
+                        <img src="img/padaria.webp" width="1280" height="853" alt="Projeto Padaria Pão de Cada Dia" loading="lazy">
                     </div>
 
                     <div class="project-info">
@@ -302,9 +398,9 @@
                         <h3>Pão de Cada Dia</h3>
 
                         <p>
-                            Landing page desenvolvida para uma padaria artesanal, com foco em destacar produtos,
-                            facilitar o contato com os clientes e fortalecer a presença digital do negócio. Conta com
-                            layout responsivo, chatbot interativo em JavaScript e navegação intuitiva.
+                            Para uma padaria artesanal, o objetivo era destacar os produtos e aproximar os clientes.
+                            O destaque é um chatbot interativo em JavaScript que facilita o contato, aliado a um
+                            layout acolhedor e responsivo.
                         </p>
 
                         <div class="project-tech">
@@ -329,7 +425,7 @@
                 <article class="project-card reverse reveal glare" data-tilt="6">
 
                     <div class="project-image">
-                        <img src="img/ong.png" alt="Projeto ONG de Adoção Adote um Amigo" loading="lazy">
+                        <img src="img/ong.webp" width="1280" height="853" alt="Projeto ONG de Adoção Adote um Amigo" loading="lazy">
                     </div>
 
                     <div class="project-info">
@@ -339,9 +435,9 @@
                         <h3>Adote um Amigo</h3>
 
                         <p>
-                            Landing page desenvolvida para uma ONG de adoção de animais, criada para facilitar o
-                            encontro entre pets e futuros adotantes. Apresenta os animais disponíveis, incentiva a
-                            adoção responsável e oferece uma navegação simples e totalmente responsiva.
+                            Projeto social que conecta pets a futuros adotantes. Apresenta os animais disponíveis,
+                            incentiva a adoção responsável e foi pensado para ser simples de navegar, inclusive pelo
+                            celular.
                         </p>
 
                         <div class="project-tech">
@@ -366,7 +462,7 @@
                 <article class="project-card reveal glare" data-tilt="6">
 
                     <div class="project-image">
-                        <img src="img/carro.png" alt="Projeto Will Cars" loading="lazy">
+                        <img src="img/carro.webp" width="1280" height="853" alt="Projeto Will Cars" loading="lazy">
                     </div>
 
                     <div class="project-info">
@@ -376,9 +472,8 @@
                         <h3>Will Cars</h3>
 
                         <p>
-                            Landing page desenvolvida para uma concessionária de veículos premium, com foco em destacar
-                            o catálogo de automóveis e oferecer uma navegação intuitiva. Design responsivo, alta
-                            performance e uma interface elegante para fortalecer a presença digital da empresa.
+                            Catálogo para uma concessionária de veículos premium, com interface elegante, navegação
+                            intuitiva entre os modelos e alta performance para valorizar cada automóvel.
                         </p>
 
                         <div class="project-tech">
@@ -424,48 +519,35 @@
 
             <div class="contact-container">
 
-                <a href="https://wa.me/5511953630216" target="_blank" rel="noopener noreferrer"
-                    class="contact-card reveal glare" data-tilt="14">
+                <!-- WhatsApp: canal principal, em destaque -->
+                <a href="https://wa.me/5511953630216?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer"
+                    class="contact-card contact-main reveal glare" data-tilt="8">
                     <div class="contact-icon">
                         <i class="fa-brands fa-whatsapp"></i>
                     </div>
                     <h3>WhatsApp</h3>
-                    <p>Vamos conversar sobre seu projeto?</p>
+                    <p>A forma mais rápida de pedir um orçamento.</p>
+                    <span class="contact-cta">
+                        Chamar no WhatsApp <i class="fa-solid fa-arrow-right"></i>
+                    </span>
                 </a>
 
-                <a href="mailto:alexandrewillsilvaa04@gmail.com" class="contact-card reveal glare" data-tilt="14">
+                <!-- E-mail: com botão para copiar o endereço -->
+                <div class="contact-card reveal glare" data-tilt="8">
                     <div class="contact-icon">
                         <i class="fa-solid fa-envelope"></i>
                     </div>
                     <h3>E-mail</h3>
-                    <p class="email">alexandrewillsilvaa04@gmail.com</p>
-                </a>
+                    <a href="mailto:alexandrewillsilvaa04@gmail.com" class="contact-value email">
+                        alexandrewillsilvaa04<wbr>@gmail.com
+                    </a>
+                    <p>Prefere escrever com calma? Me mande um e-mail.</p>
+                    <button type="button" class="contact-cta copy-email"
+                        data-email="alexandrewillsilvaa04@gmail.com">
+                        <i class="fa-regular fa-copy"></i> <span>Copiar e-mail</span>
+                    </button>
+                </div>
 
-                <a href="https://github.com/alexwill07" target="_blank" rel="noopener noreferrer"
-                    class="contact-card reveal glare" data-tilt="14">
-                    <div class="contact-icon">
-                        <i class="fa-brands fa-github"></i>
-                    </div>
-                    <h3>GitHub</h3>
-                    <p>Veja meus projetos publicados.</p>
-                </a>
-
-                <a href="https://www.linkedin.com/in/alexandre-willians-da-silva" target="_blank"
-                    rel="noopener noreferrer" class="contact-card reveal glare" data-tilt="14">
-                    <div class="contact-icon">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </div>
-                    <h3>LinkedIn</h3>
-                    <p>Conecte-se comigo.</p>
-                </a>
-
-            </div>
-
-            <div class="contact-button reveal">
-                <a href="https://wa.me/5511953630216" target="_blank" rel="noopener noreferrer" class="btn">
-                    <i class="fa-brands fa-whatsapp"></i>
-                    Solicitar Orçamento
-                </a>
             </div>
 
         </section>
@@ -480,27 +562,20 @@
 
         <div class="footer-content">
 
-            <div class="footer-logo">
-                <h3>Alexandre<span>.</span></h3>
-                <p>Desenvolvedor Full Stack criando sites modernos, rápidos e responsivos.</p>
-            </div>
+            <a href="#inicio" class="footer-logo">Alexandre<span>.</span></a>
+
+            <p class="footer-copy">
+                &copy; <span id="ano">2026</span> Alexandre Willians. Todos os direitos reservados.
+            </p>
 
             <div class="footer-social">
-                <a href="https://wa.me/5511953630216" target="_blank" rel="noopener noreferrer"
-                    aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 <a href="https://github.com/alexwill07" target="_blank" rel="noopener noreferrer"
                     aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/alexandre-willians-da-silva" target="_blank"
                     rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="mailto:alexandrewillsilvaa04@gmail.com" aria-label="E-mail"><i
-                        class="fa-solid fa-envelope"></i></a>
             </div>
 
         </div>
-
-        <p class="footer-copy">
-            &copy; <span id="ano">2026</span> Alexandre Willians. Todos os direitos reservados.
-        </p>
 
     </footer>
 
@@ -511,7 +586,7 @@
     <script src="script.js"></script>
 
     <script type="importmap">
-        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
     </script>
     <script type="module" src="three-scene.js"></script>
 

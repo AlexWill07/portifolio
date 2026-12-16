@@ -147,7 +147,7 @@ const particles = new THREE.Points(
         size: 0.045,
         vertexColors: true,
         transparent: true,
-        opacity: 0.85,
+        opacity: 0.6,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
     })
@@ -230,11 +230,13 @@ for (let i = 0; i < CODE_COUNT; i++) {
         speed: 0.12 + Math.random() * 0.25,
         sway: Math.random() * Math.PI * 2,
         // mais perto = mais forte, mais longe = mais apagado
-        targetOpacity: 0.75 - ((-z - 3) / 9) * 0.45,
+        targetOpacity: 0.6 - ((-z - 3) / 9) * 0.35,
     };
     scene.add(sprite);
     codeSprites.push(sprite);
 }
+
+const screenPos = new THREE.Vector3();
 
 function animateCode(t, dt) {
     codeSprites.forEach((s) => {
@@ -245,8 +247,9 @@ function animateCode(t, dt) {
         s.position.x = d.x + Math.sin(t * 0.3 + d.sway) * 0.3 * motion;
 
         // surge suavemente ao carregar
-        // mais apagado no centro, onde fica o texto da página
-        const nearText = Math.abs(s.position.x - camera.position.x) < 6.5 ? 0.3 : 1;
+        // mais apagado no centro da TELA (posição já com perspectiva), onde fica o texto
+        screenPos.copy(s.position).project(camera);
+        const nearText = Math.abs(screenPos.x) < 0.72 ? 0.12 : 1;
         s.material.opacity += (d.targetOpacity * nearText - s.material.opacity) * 0.03;
     });
 }
@@ -309,7 +312,7 @@ const gridMat = new THREE.MeshBasicMaterial({
     color: PURPLE,
     wireframe: true,
     transparent: true,
-    opacity: 0.28,
+    opacity: 0.17,
 });
 const grid = new THREE.Mesh(gridGeo, gridMat);
 grid.rotation.x = -Math.PI / 2;
@@ -421,7 +424,7 @@ function tick() {
 
     // Piso: ondula e some conforme a página desce
     if (motion) waveGrid(t);
-    gridMat.opacity = 0.28 * Math.max(0, 1 - scrollCurrent * 9);
+    gridMat.opacity = 0.17 * Math.max(0, 1 - scrollCurrent * 9);
     grid.visible = gridMat.opacity > 0.01;
 
     // Anéis do objeto principal giram em sentidos opostos

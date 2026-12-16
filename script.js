@@ -179,3 +179,38 @@ if (cube) {
     cube.parentElement.addEventListener("pointerup", stop);
     cube.parentElement.addEventListener("pointercancel", stop);
 }
+
+// ==========================
+//  COPIAR E-MAIL
+// ==========================
+
+document.querySelectorAll(".copy-email").forEach((btn) => {
+    const label = btn.querySelector("span");
+    const icon = btn.querySelector("i");
+
+    btn.addEventListener("click", async () => {
+        const email = btn.dataset.email;
+
+        try {
+            await navigator.clipboard.writeText(email);
+        } catch {
+            // navegadores sem acesso à área de transferência
+            const temp = document.createElement("textarea");
+            temp.value = email;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            temp.remove();
+        }
+
+        btn.classList.add("copied");
+        label.textContent = "E-mail copiado!";
+        icon.className = "fa-solid fa-check";
+
+        setTimeout(() => {
+            btn.classList.remove("copied");
+            label.textContent = "Copiar e-mail";
+            icon.className = "fa-regular fa-copy";
+        }, 2200);
+    });
+});
