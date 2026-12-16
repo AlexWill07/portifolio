@@ -214,3 +214,45 @@ document.querySelectorAll(".copy-email").forEach((btn) => {
         }, 2200);
     });
 });
+
+// ==========================
+//  CARROSSEL NO CELULAR (Serviços e Projetos)
+//  Os cards deslizam para o lado; as bolinhas mostram a posição.
+// ==========================
+
+document.querySelectorAll(".carousel").forEach((track) => {
+    const items = [...track.children];
+    const dots = document.createElement("div");
+    dots.className = "carousel-dots";
+
+    items.forEach((item, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Ir para o item ${i + 1}`);
+        dot.addEventListener("click", () => {
+            track.scrollTo({ left: item.offsetLeft - track.offsetLeft - (track.clientWidth - item.clientWidth) / 2, behavior: "smooth" });
+        });
+        dots.appendChild(dot);
+    });
+
+    track.after(dots);
+
+    const update = () => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let active = 0;
+        let best = Infinity;
+        items.forEach((item, i) => {
+            const itemCenter = item.offsetLeft - track.offsetLeft + item.clientWidth / 2;
+            const dist = Math.abs(itemCenter - center);
+            if (dist < best) {
+                best = dist;
+                active = i;
+            }
+        });
+        [...dots.children].forEach((d, i) => d.classList.toggle("active", i === active));
+    };
+
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+});

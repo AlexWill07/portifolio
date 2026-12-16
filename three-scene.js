@@ -9,6 +9,7 @@ import * as THREE from "three";
 const canvas = document.getElementById("bg3d");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = matchMedia("(max-width: 768px)").matches;
+const isTouch = matchMedia("(hover: none)").matches;
 
 let renderer;
 try {
@@ -283,7 +284,20 @@ function layout() {
 }
 
 layout();
-window.addEventListener("resize", layout);
+// No celular, a barra do navegador aparece/some ao rolar e muda só a altura da tela.
+// Redimensionar o 3D nesses momentos causa "pulos"; só refazemos o layout quando
+// a largura muda (ex.: girar o celular) ou a altura muda bastante.
+let lastW = window.innerWidth;
+let lastH = window.innerHeight;
+
+window.addEventListener("resize", () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (isTouch && w === lastW && Math.abs(h - lastH) < 160) return;
+    lastW = w;
+    lastH = h;
+    layout();
+});
 
 // ---------- Interação: rolagem e mouse ----------
 
@@ -382,6 +396,32 @@ let heroScale = 1;
 const clock = new THREE.Clock();
 const motion = reduceMotion ? 0 : 1;
 
+// ---------- Modo leve automático ----------
+// Mede a velocidade nos primeiros segundos; se o aparelho estiver travando,
+// reduz resolução e efeitos para manter a rolagem suave.
+
+let perfFrames = 0;
+let perfTime = 0;
+let lightMode = false;
+
+function checkPerformance(dt) {
+    if (lightMode || perfFrames > 120) return;
+    if (perfFrames > 10) perfTime += dt; // ignora os primeiros quadros (carregamento)
+    perfFrames++;
+
+    if (perfFrames === 120) {
+        const fps = 110 / perfTime;
+        if (fps < 40) {
+            lightMode = true;
+            renderer.setPixelRatio(1);
+            particlesGeo.setDrawRange(0, Math.floor(COUNT / 2));
+            codeSprites.forEach((sprite, i) => (sprite.visible = i % 2 === 0));
+            grid.visible = false;
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+    }
+}
+
 function tick() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
@@ -425,7 +465,7 @@ function tick() {
     // Piso: ondula e some conforme a página desce
     if (motion) waveGrid(t);
     gridMat.opacity = 0.17 * Math.max(0, 1 - scrollCurrent * 9);
-    grid.visible = gridMat.opacity > 0.01;
+    grid.visible = !lightMode && gridMat.opacity > 0.01;
 
     // Anéis do objeto principal giram em sentidos opostos
     ring1.rotation.z = t * 0.4 * motion;
@@ -435,6 +475,8 @@ function tick() {
     particles.rotation.y = t * 0.015 * motion;
 
     animateCode(t, dt);
+
+    checkPerformance(dt);
 
     renderer.render(scene, camera);
     requestAnimationFrame(tick);
